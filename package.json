@@ -1,0 +1,10 @@
+{
+  "name": "zenitrax-booth",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A browser Christmas photobooth: four shots, a film strip, an optional AI makeover.",
+  "scripts": {
+    "dev": "node server.mjs"
+  }
+}

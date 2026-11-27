@@ -1,0 +1,10 @@
+{
+  "entrypoint": "worker.js",
+  "compatibilityDate": "2026-11-27",
+  "modules": [
+    { "name": "worker.js", "type": "esm", "path": "./worker.js" },
+    { "name": "ai-route.mjs", "type": "esm", "path": "./ai-route.mjs" },
+    { "name": "style-prompts.mjs", "type": "esm", "path": "./style-prompts.mjs" }
+  ],
+  "assetsDirectory": "./public"
+}

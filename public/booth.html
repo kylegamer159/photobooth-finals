@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The booth — Zenitrax Booth</title>
+<meta name="description" content="Take four shots, pick a Christmas set, download your photobooth strip, and optionally let AI repaint it.">
+<meta name="theme-color" content="#071d16">
+
+<!-- Same preview as the landing page; replace YOUR-DOMAIN with the deployed origin. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Zenitrax Booth">
+<meta property="og:title" content="The booth — Zenitrax Booth">
+<meta property="og:description" content="Four shots, a festive set, a caption and a downloadable film strip — in your browser, free, no sign-up.">
+<meta property="og:image" content="https://YOUR-DOMAIN/assets/img/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Four festive photobooth photos beside the words: Four shots. One Christmas strip.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The booth — Zenitrax Booth">
+<meta name="twitter:description" content="Four shots, a festive set, a caption and a downloadable film strip — free, in your browser.">
+<meta name="twitter:image" content="https://YOUR-DOMAIN/assets/img/og.jpg">
+<meta name="twitter:image:alt" content="Four festive photobooth photos beside the words: Four shots. One Christmas strip.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css?v=20261127o">
+</head>
+<body class="booth-page">
+
+<header class="booth-head">
+  <a class="logo logo--light" href="/"><span class="logo__star" aria-hidden="true">✳</span> ZENITRAX <span class="logo__thin">BOOTH</span></a>
+  <div class="booth-head__right">
+    <span class="booth-head__step" id="stepLabel">Step 1 · pick a set</span>
+    <a class="btn btn--ghost btn--sm btn--light" href="/">← Home</a>
+  </div>
+</header>
+
+<main class="booth-grid">
+
+  <div class="stage-pane">
+  <section class="stage" aria-label="Camera preview">
+    <video id="video" playsinline webkit-playsinline muted autoplay></video>
+    <button class="stage__tap" type="button" id="tapStart" hidden>
+      <span class="stage__tapIcon" aria-hidden="true">◉</span>
+      <span>Tap to start the camera</span>
+      <small>Phones need one tap before the preview plays</small>
+    </button>
+    <div class="stage__placeholder" id="stagePlaceholder">
+      <p class="stage__icon" aria-hidden="true">◉</p>
+      <p id="stageMessage">Waiting for the camera…</p>
+      <div class="stage__fallback" id="stageFallback" hidden>
+        <button class="btn btn--ghost btn--light btn--sm" type="button" id="retryCamera">Try the camera again</button>
+        <button class="btn btn--primary btn--sm" type="button" id="fallbackUpload">Upload four photos instead</button>
+      </div>
+    </div>
+    <div class="stage__count" id="countdown" aria-hidden="true"></div>
+    <div class="stage__flash" id="flash" aria-hidden="true"></div>
+    <div class="stage__hud">
+      <span class="hud-pill" id="styleLabel">Cozy Cabin</span>
+      <span class="dots" id="dots" aria-hidden="true">
+        <i></i><i></i><i></i><i></i>
+      </span>
+    </div>
+    <p class="stage__status" id="status" role="status" aria-live="polite">Camera off</p>
+    <button class="stage__switch" type="button" id="switchCam" hidden aria-label="Switch to the back camera" title="Switch camera">⇄</button>
+  </section>
+
+    <div class="shoot-bar" aria-label="Shoot controls">
+      <h2 class="shoot-bar__title"><span class="panel__icon" data-icon="sparkle" aria-hidden="true"></span>3 · Shoot</h2>
+      <div class="shoot-bar__actions">
+        <button class="btn btn--primary" type="button" id="startBtn">Take 4 shots</button>
+        <button class="btn btn--ghost" type="button" id="singleBtn" aria-label="Single shot" title="Single shot">Single</button>
+        <button class="btn btn--ghost" type="button" id="uploadBtn">Upload</button>
+        <button class="btn btn--ghost" type="button" id="resetBtn">Reset</button>
+      </div>
+      <div class="shoot-bar__opts">
+        <span class="panel__optsLabel">Countdown</span>
+        <div class="chips" id="countdownChips" role="radiogroup" aria-label="Countdown length">
+          <button class="chip is-active" type="button" role="radio" aria-checked="true" data-countdown="3">3s</button>
+          <button class="chip" type="button" role="radio" aria-checked="false" data-countdown="5">5s</button>
+          <button class="chip" type="button" role="radio" aria-checked="false" data-countdown="0">Off</button>
+        </div>
+      </div>
+      <div class="retake" id="retakeRow" hidden>
+        <span class="retake__label">Retake one frame</span>
+        <div class="retake__btns" role="group" aria-label="Retake a single frame">
+          <button class="retake__btn" type="button" data-frame="0" aria-label="Retake frame 1">1</button>
+          <button class="retake__btn" type="button" data-frame="1" aria-label="Retake frame 2">2</button>
+          <button class="retake__btn" type="button" data-frame="2" aria-label="Retake frame 3">3</button>
+          <button class="retake__btn" type="button" data-frame="3" aria-label="Retake frame 4">4</button>
+        </div>
+      </div>
+      <p class="panel__hint" id="panelHint">3-second countdown per frame. You can stop at any time.</p>
+      <input type="file" id="fileInput" accept="image/*" multiple hidden>
+    </div>
+  </div>
+
+  <aside class="panel">
+    <div class="panel__block">
+      <h2><span class="panel__icon" data-icon="bauble" aria-hidden="true"></span>1 · Set</h2>
+      <div class="styles" id="styleList" role="radiogroup" aria-label="Photobooth set"></div>
+    </div>
+
+    <div class="panel__block">
+      <h2><span class="panel__icon" data-icon="star" aria-hidden="true"></span>2 · Layout</h2>
+      <div class="layouts" id="templateList" role="radiogroup" aria-label="Strip layout"></div>
+    </div>
+
+    <div class="panel__block">
+      <h2><span class="panel__icon" data-icon="gift" aria-hidden="true"></span>4 · Keep it</h2>
+      <label class="caption-field" for="captionInput">
+        <span class="caption-field__label">Caption <em>optional</em></span>
+        <input class="caption-field__input" id="captionInput" type="text" maxlength="40"
+               placeholder="The Smiths · Christmas Eve" autocomplete="off" enterkeyhint="done">
+      </label>
+      <button class="btn btn--ghost btn--block" type="button" id="shareBtn" hidden>Share strip</button>
+      <button class="btn btn--primary btn--block" type="button" id="downloadBtn" disabled>Download strip (PNG)</button>
+      <button class="btn btn--ghost btn--block" type="button" id="storyBtn" disabled>Story image · 1080 × 1920</button>
+      <button class="btn btn--ghost btn--block" type="button" id="printBtn" disabled>Print the strip</button>
+      <button class="btn btn--ai btn--block" type="button" id="aiBtn" disabled>
+        <span class="spark" aria-hidden="true">✦</span> AI Christmas makeover
+      </button>
+      <p class="panel__hint" id="aiHint">Sends the four frames to your server&rsquo;s image model, then rebuilds the strip.</p>
+    </div>
+  </aside>
+
+  <section class="output" aria-label="Your strip">
+    <div class="output__strip">
+      <canvas id="strip" width="640" height="2478" role="img" aria-label="Your photobooth strip"></canvas>
+      <div class="output__empty" id="stripEmpty">
+        <p class="output__emptyTitle">Nothing here yet</p>
+        <p>Your strip appears here after four shots.</p>
+      </div>
+    </div>
+    <div class="output__side">
+      <p class="eyebrow eyebrow--light"><span class="eyebrow__icon" data-icon="snowflake" aria-hidden="true"></span>Preview<span id="outputUsing" class="output__using"></span></p>
+      <h2 class="output__title" id="outputTitle">Waiting for frame one</h2>
+      <p class="output__text" id="outputText">Pick a set, then take four shots. The strip is built as you go, and the date is stamped from your own clock.</p>
+      <div class="output__view" id="viewToggle" hidden>
+        <button class="chip is-active" type="button" data-view="original">Original</button>
+        <button class="chip" type="button" data-view="ai" disabled>AI version</button>
+      </div>
+      <dl class="output__meta">
+        <div><dt>Set</dt><dd id="metaSet">Cozy Cabin</dd></div>
+        <div><dt>Frames</dt><dd id="metaFrames">0 / 4</dd></div>
+        <div><dt>Export</dt><dd id="metaExport">640 × 2478 PNG</dd></div>
+      </dl>
+    </div>
+  </section>
+
+</main>
+
+<script src="assets/js/icons.js?v=20261127o" defer></script>
+<script src="assets/js/designs.js?v=20261127o" defer></script>
+<script src="assets/js/booth.js?v=20261127o" defer></script>
+</body>
+</html>

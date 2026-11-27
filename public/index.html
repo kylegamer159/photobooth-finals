@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zenitrax Booth — your Christmas photobooth strip</title>
+<meta name="description" content="A free browser photobooth. Take four shots, pick a festive set, download a grainy film strip — then let AI repaint it in a Christmas scene.">
+<meta name="theme-color" content="#0b2a20">
+
+<!-- Shared-link preview. Most scrapers ignore a relative og:image, so replace
+     YOUR-DOMAIN below with the deployed origin (e.g. https://xmas-booth.vercel.app)
+     once the site is live. The other tags need no change. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Zenitrax Booth">
+<meta property="og:title" content="Zenitrax Booth — four shots, one Christmas strip">
+<meta property="og:description" content="A free browser photobooth. Take four shots, pick a festive set, add a caption, download a grainy film strip — then let AI repaint it in a Christmas scene. No sign-up.">
+<meta property="og:image" content="https://YOUR-DOMAIN/assets/img/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Four festive photobooth photos beside the words: Four shots. One Christmas strip.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Zenitrax Booth — four shots, one Christmas strip">
+<meta name="twitter:description" content="Free browser photobooth: four shots, a festive set, a caption and a downloadable film strip. No sign-up, no app.">
+<meta name="twitter:image" content="https://YOUR-DOMAIN/assets/img/og.jpg">
+<meta name="twitter:image:alt" content="Four festive photobooth photos beside the words: Four shots. One Christmas strip.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css?v=20261127o">
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav__inner">
+    <a class="logo" href="/">
+      <span class="logo__star" aria-hidden="true">✳</span>
+      <span>ZENITRAX <span class="logo__thin">BOOTH</span></span>
+    </a>
+    <nav class="nav__links" aria-label="Sections">
+      <a href="#how">How it works</a>
+      <a href="#styles">Styles</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn--primary btn--sm" href="/booth">Open the booth</a>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero">
+    <div class="hero__snow" aria-hidden="true"></div>
+    <div class="container hero__grid">
+      <div class="hero__copy">
+        <p class="eyebrow"><span class="eyebrow__icon" data-icon="snowflake" aria-hidden="true"></span>Free · no sign-up · on your phone</p>
+        <h1>Your Christmas,<br>in a <em>photobooth strip</em>.</h1>
+        <p class="lede">Four shots in the browser, one festive set, and a grainy film strip with tonight&rsquo;s date stamped on it. Then hand the whole thing to AI and get the cabin, the snow and the sweater instead.</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="/booth">Open the booth <span aria-hidden="true">→</span></a>
+          <a class="btn btn--ghost" href="#styles">See the styles</a>
+        </div>
+        <p class="micro">Your camera stays on your device. Nothing is uploaded unless you tap the AI button.</p>
+      </div>
+
+      <div class="hero__art">
+        <div class="strip-wrap">
+          <div class="strip" role="img" aria-label="Example photobooth strip: four portraits of the same group wearing Santa hats">
+            <p class="strip__title">MERRY CHRISTMAS</p>
+            <div class="strip__shots">
+              <img src="assets/img/sample/frame-1.jpg" alt="" width="512" height="288">
+              <img src="assets/img/sample/frame-2.jpg" alt="" width="512" height="288">
+              <img src="assets/img/sample/frame-3.jpg" alt="" width="512" height="288">
+              <img src="assets/img/sample/frame-4.jpg" alt="" width="512" height="288">
+            </div>
+            <p class="strip__cap">ZENITRAX · 25 · 12 · 2026</p>
+          </div>
+          <span class="pill pill--ai">AI makeover</span>
+          <span class="pill pill--free">No sign-up</span>
+          <span class="tape" aria-hidden="true"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>Cozy Cabin</span><span>✳</span><span>Ugly Sweater</span><span>✳</span><span>Snow Globe</span><span>✳</span><span>Studio Gold</span><span>✳</span>
+        <span>Golden Noel</span><span>✳</span><span>North Pole</span><span>✳</span><span>Winter Plaid</span><span>✳</span><span>Penguin Pals</span><span>✳</span>
+        <span>Cozy Cabin</span><span>✳</span><span>Ugly Sweater</span><span>✳</span><span>Snow Globe</span><span>✳</span><span>Studio Gold</span><span>✳</span>
+        <span>Golden Noel</span><span>✳</span><span>North Pole</span><span>✳</span><span>Winter Plaid</span><span>✳</span><span>Penguin Pals</span><span>✳</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="how">
+    <div class="container">
+      <div class="section__head">
+        <p class="eyebrow"><span class="eyebrow__icon" data-icon="star" aria-hidden="true"></span>Ninety seconds, start to strip</p>
+        <h2>Three steps, one strip</h2>
+      </div>
+      <ol class="steps">
+        <li>
+          <span class="steps__num">01</span>
+          <h3><span class="h3-icon" data-icon="tree" aria-hidden="true"></span>Open the booth</h3>
+          <p>Allow the camera, or drop in four photos you already love. Both paths end in the same strip.</p>
+        </li>
+        <li>
+          <span class="steps__num">02</span>
+          <h3><span class="h3-icon" data-icon="sparkle" aria-hidden="true"></span>Take four shots</h3>
+          <p>A three-second countdown and a flash for each frame, with the set&rsquo;s colour and grain baked straight into the pixels.</p>
+        </li>
+        <li>
+          <span class="steps__num">03</span>
+          <h3><span class="h3-icon" data-icon="gift" aria-hidden="true"></span>Keep the strip</h3>
+          <p>Print it, post it, stick it on the fridge. The PNG is yours, with no watermark and no account attached.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section--paper" id="styles">
+    <div class="container">
+      <div class="section__head section__head--split">
+        <div>
+          <p class="eyebrow"><span class="eyebrow__icon" data-icon="tree" aria-hidden="true"></span>Twenty-six sets</p>
+          <h2>Pick a room to stand in</h2>
+        </div>
+        <p class="section__note">The set changes the light, the grain and the colour of the strip itself — not just a filter slapped on top.</p>
+      </div>
+
+      <div class="styles-grid">
+        <a class="style-card" href="/booth?style=cozy">
+          <div class="style-card__img"><div class="style-swatch" data-design="cozy" role="img" aria-label="Portrait in a warm wooden cabin with string lights"></div></div>
+          <div class="style-card__body">
+            <h3>Cozy Cabin <span aria-hidden="true">→</span></h3>
+            <p>Warm wood, string lights, cocoa steam. The one everyone picks.</p>
+          </div>
+        </a>
+        <a class="style-card" href="/booth?style=sweater">
+          <div class="style-card__img"><div class="style-swatch" data-design="sweater" role="img" aria-label="Portrait in a festive novelty sweater against red velvet"></div></div>
+          <div class="style-card__body">
+            <h3>Ugly Sweater <span aria-hidden="true">→</span></h3>
+            <p>Red velvet, gold tinsel, saturated party-flash chaos.</p>
+          </div>
+        </a>
+        <a class="style-card" href="/booth?style=snowglobe">
+          <div class="style-card__img"><div class="style-swatch" data-design="snowglobe" role="img" aria-label="Portrait in falling snow with pine trees"></div></div>
+          <div class="style-card__body">
+            <h3>Snow Globe <span aria-hidden="true">→</span></h3>
+            <p>Blue hour, fake snow, cold silver light on your face.</p>
+          </div>
+        </a>
+        <a class="style-card" href="/booth?style=studio">
+          <div class="style-card__img"><div class="style-swatch" data-design="studio" role="img" aria-label="Portrait in a golden studio set with a red curtain"></div></div>
+          <div class="style-card__body">
+            <h3>Studio Gold <span aria-hidden="true">→</span></h3>
+            <p>Editorial flash, gold seamless, a little bit of attitude.</p>
+          </div>
+        </a>
+        <a class="style-card" href="/booth?style=candy">
+          <div class="style-card__img"><div class="style-swatch" data-design="candy" role="img" aria-label="Portrait against red and white candy cane stripes"></div></div>
+          <div class="style-card__body">
+            <h3>Candy Cane <span aria-hidden="true">→</span></h3>
+            <p>Peppermint stripes, hard flash, sugar-red all the way to the edges.</p>
+          </div>
+        </a>
+        <a class="style-card" href="/booth?style=gingerbread">
+          <div class="style-card__img"><div class="style-swatch" data-design="gingerbread" role="img" aria-label="Portrait inside a gingerbread house with icing and gumdrops"></div></div>
+          <div class="style-card__body">
+            <h3>Gingerbread <span aria-hidden="true">→</span></h3>
+            <p>Icing, gumdrops and warm spice-brown light. Smells like the oven.</p>
+          </div>
+        </a>
+        <a class="style-card" href="/booth?style=santa">
+          <div class="style-card__img"><div class="style-swatch" data-design="santa" role="img" aria-label="Portrait in a red velvet Santa suit with white fur trim"></div></div>
+          <div class="style-card__body">
+            <h3>Santa Suit <span aria-hidden="true">→</span></h3>
+            <p>Red velvet, white fur, green wall. The full costume, no beard required.</p>
+          </div>
+        </a>
+        <a class="style-card" href="/booth?style=retro">
+          <div class="style-card__img"><div class="style-swatch" data-design="retro" role="img" aria-label="Portrait in a 1970s wood-panelled room with a tinsel tree"></div></div>
+          <div class="style-card__body">
+            <h3>Retro 70s <span aria-hidden="true">→</span></h3>
+            <p>Wood panelling, orange tinsel, a photo that looks found in a drawer.</p>
+          </div>
+        </a>
+        <a class="style-card" href="/booth?style=noel">
+          <div class="style-card__img"><div class="style-swatch" data-design="noel" role="img" aria-label="Forest green strip design with a gold bow and baubles"></div></div>
+          <div class="style-card__body">
+            <h3>Golden Noel <span aria-hidden="true">→</span></h3>
+            <p>Forest-green card, gold bow and baubles. The fancy one.</p>
+          </div>
+        </a>
+        <a class="style-card" href="/booth?style=northpole">
+          <div class="style-card__img"><div class="style-swatch" data-design="northpole" role="img" aria-label="Navy night strip design with a full moon and stars"></div></div>
+          <div class="style-card__body">
+            <h3>North Pole <span aria-hidden="true">→</span></h3>
+            <p>Navy night, a full moon, snow on the pines and stars all the way down.</p>
+          </div>
+        </a>
+        <a class="style-card" href="/booth?style=plaid">
+          <div class="style-card__img"><div class="style-swatch" data-design="plaid" role="img" aria-label="Green tartan strip design with a pine tree and gold star"></div></div>
+          <div class="style-card__body">
+            <h3>Winter Plaid <span aria-hidden="true">→</span></h3>
+            <p>Green tartan, pine branches and a gold star in the corner.</p>
+          </div>
+        </a>
+        <a class="style-card" href="/booth?style=gingham">
+          <div class="style-card__img"><div class="style-swatch" data-design="gingham" role="img" aria-label="Red and white gingham strip design with a red bow"></div></div>
+          <div class="style-card__body">
+            <h3>Gingham Bear <span aria-hidden="true">→</span></h3>
+            <p>Red checks, a red velvet bow and a teddy on the kitchen table.</p>
+          </div>
+        </a>
+        <a class="style-card" href="/booth?style=frostman">
+          <div class="style-card__img"><div class="style-swatch" data-design="frostman" role="img" aria-label="Cream strip design with red piping and a snowman"></div></div>
+          <div class="style-card__body">
+            <h3>Frosty <span aria-hidden="true">→</span></h3>
+            <p>Cream card, red piping and a snowman peeking out of the corner.</p>
+          </div>
+        </a>
+        <a class="style-card" href="/booth?style=penguin">
+          <div class="style-card__img"><div class="style-swatch" data-design="penguin" role="img" aria-label="Candy red strip design with a penguin and snowflakes"></div></div>
+          <div class="style-card__body">
+            <h3>Penguin Pals <span aria-hidden="true">→</span></h3>
+            <p>A penguin in a Santa hat, wrapped gifts and snowflake confetti.</p>
+          </div>
+        </a>
+        <a class="style-card" href="/booth?style=baubles">
+          <div class="style-card__img"><div class="style-swatch" data-design="baubles" role="img" aria-label="Deep green strip design with hanging gold and red baubles"></div></div>
+          <div class="style-card__body">
+            <h3>Bauble Gold <span aria-hidden="true">→</span></h3>
+            <p>Hanging ornaments, gold stars, deep green and candlelight.</p>
+          </div>
+        </a>
+        <a class="style-card" href="/booth?style=reindeer">
+          <div class="style-card__img"><div class="style-swatch" data-design="reindeer" role="img" aria-label="Cream strip design with red ribbon trim and a reindeer"></div></div>
+          <div class="style-card__body">
+            <h3>Rudolph <span aria-hidden="true">→</span></h3>
+            <p>Snow on the frames and a reindeer with a very red nose.</p>
+          </div>
+        </a>
+        <a class="style-card" href="/booth?style=santacard">
+          <div class="style-card__img"><div class="style-swatch" data-design="santacard" role="img" aria-label="Red strip design with Santa, snowflakes and gifts"></div></div>
+          <div class="style-card__body">
+            <h3>Santa Card <span aria-hidden="true">→</span></h3>
+            <p>Bright red card, a Santa hat in the corner and snow along the bottom.</p>
+          </div>
+        </a>
+        <a class="style-card" href="/booth?style=goldgreen">
+          <div class="style-card__img"><div class="style-swatch" data-design="goldgreen" role="img" aria-label="Dark green strip design with a gold bow, baubles and gifts"></div></div>
+          <div class="style-card__body">
+            <h3>Gold &amp; Green <span aria-hidden="true">→</span></h3>
+            <p>Emerald card, a big gold bow on top and gold-framed photos.</p>
+          </div>
+        </a>
+        <a class="style-card" href="/booth?style=candysign">
+          <div class="style-card__img"><div class="style-swatch" data-design="candysign" role="img" aria-label="Candy striped strip design with a wooden sign and a reindeer"></div></div>
+          <div class="style-card__body">
+            <h3>Candy Sign <span aria-hidden="true">→</span></h3>
+            <p>Candy-cane stripes, a wooden sign and a reindeer with gifts.</p>
+          </div>
+        </a>
+        <a class="style-card" href="/booth?style=snowmanblue">
+          <div class="style-card__img"><div class="style-swatch" data-design="snowmanblue" role="img" aria-label="Navy strip design with a snowman, pines and a snowdrift"></div></div>
+          <div class="style-card__body">
+            <h3>Snowman Blue <span aria-hidden="true">→</span></h3>
+            <p>Navy night, a waving snowman and snow piling over the last frame.</p>
+          </div>
+        </a>
+        <a class="style-card" href="/booth?style=garland">
+          <div class="style-card__img"><div class="style-swatch" data-design="garland" role="img" aria-label="Cream strip design edged with pine garlands and a red bell bow"></div></div>
+          <div class="style-card__body">
+            <h3>Garland &amp; Bells <span aria-hidden="true">→</span></h3>
+            <p>Pine garlands down both sides, gold frames and a red bell bow.</p>
+          </div>
+        </a>
+        <a class="style-card" href="/booth?style=tartanlights">
+          <div class="style-card__img"><div class="style-swatch" data-design="tartanlights" role="img" aria-label="Red tartan strip design with fairy lights and a tree"></div></div>
+          <div class="style-card__body">
+            <h3>Tartan Lights <span aria-hidden="true">→</span></h3>
+            <p>Red tartan, fairy lights and holly, with gifts under the tree.</p>
+          </div>
+        </a>
+        <a class="style-card" href="/booth?style=hatpine">
+          <div class="style-card__img"><div class="style-swatch" data-design="hatpine" role="img" aria-label="Cream strip design with pine garlands, a Santa hat and a wooden sign"></div></div>
+          <div class="style-card__body">
+            <h3>Hat &amp; Pine <span aria-hidden="true">→</span></h3>
+            <p>Cream card, pine garlands, a Santa hat and a wooden sign.</p>
+          </div>
+        </a>
+        <a class="style-card" href="/booth?style=penguinnavy">
+          <div class="style-card__img"><div class="style-swatch" data-design="penguinnavy" role="img" aria-label="Navy strip design with a penguin in a Santa hat and a snowdrift"></div></div>
+          <div class="style-card__body">
+            <h3>Penguin Navy <span aria-hidden="true">→</span></h3>
+            <p>Navy card, a penguin in a Santa hat and a snowdrift under gifts.</p>
+          </div>
+        </a>
+        <a class="style-card" href="/booth?style=blackgold">
+          <div class="style-card__img"><div class="style-swatch" data-design="blackgold" role="img" aria-label="Black strip design with gold baubles, stars and script"></div></div>
+          <div class="style-card__body">
+            <h3>Black &amp; Gold <span aria-hidden="true">→</span></h3>
+            <p>Black card, gold ornaments and stars, gold-framed photos.</p>
+          </div>
+        </a>
+        <a class="style-card" href="/booth?style=gingerbreadlane">
+          <div class="style-card__img"><div class="style-swatch" data-design="gingerbreadlane" role="img" aria-label="Gingerbread strip design with a gingerbread man and house"></div></div>
+          <div class="style-card__body">
+            <h3>Gingerbread Lane <span aria-hidden="true">→</span></h3>
+            <p>Honey card, a gingerbread man, a candy cane and an icing-roof house.</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="ai">
+    <div class="container ai-band">
+      <div class="ai-band__copy">
+        <p class="eyebrow"><span class="eyebrow__icon" data-icon="sparkle" aria-hidden="true"></span>Optional, one tap</p>
+        <h2>Then let AI redo it</h2>
+        <p>The booth hands each frame to an image model, which replays it inside the set you chose. Your face and pose stay put; the cabin, the snow and the knitwear are new.</p>
+        <ul class="ticks">
+          <li>All four frames, retouched one after another</li>
+          <li>Composed back into the same strip, same date stamp</li>
+          <li>Original strip stays on the page, so you keep both</li>
+        </ul>
+      </div>
+      <div class="ai-band__art" aria-hidden="true">
+        <div class="ai-card ai-card--before">
+          <img src="assets/img/sample/before.jpg" alt="" width="512" height="288" loading="lazy" decoding="async">
+          <span>Before</span>
+        </div>
+        <div class="ai-card ai-card--after">
+          <img src="assets/img/sample/frame-2.jpg" alt="" width="512" height="288" loading="lazy" decoding="async">
+          <span>After</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--paper" id="faq">
+    <div class="container faq">
+      <div class="section__head">
+        <p class="eyebrow"><span class="eyebrow__icon" data-icon="mistletoe" aria-hidden="true"></span>The fine print</p>
+        <h2>Questions, briefly</h2>
+      </div>
+      <details>
+        <summary>Is it actually free?</summary>
+        <p>Yes. The booth, the styles and the download all run in your browser with no account. The AI pass is the only part that costs anything, because it calls a paid image model with your own key.</p>
+      </details>
+      <details>
+        <summary>Where do my photos go?</summary>
+        <p>Nowhere, normally. Capture and compositing happen on a canvas on your machine. The only time an image leaves the browser is when you press the AI button, and then it goes to your own server, not to ours.</p>
+      </details>
+      <details>
+        <summary>Will it work on my phone?</summary>
+        <p>It should. The booth uses the standard camera API, so Safari and Chrome on a modern phone both work. It opens on the front camera, has a flip button for the back one, handles a portrait preview, and offers an upload path if the browser blocks access. If the preview stays black, tap it once.</p>
+      </details>
+      <details>
+        <summary>What does the AI button need?</summary>
+        <p>An image model key on the server, in <code>OPENAI_API_KEY</code>. Without one the button explains what to add instead of failing silently. The rest of the booth works either way.</p>
+      </details>
+      <details>
+        <summary>Can I print the strip?</summary>
+        <p>The export is 640 by 2478 pixels — sharp at wallet size, acceptable at postcard size. For anything bigger, upscale the PNG before sending it to a printer.</p>
+      </details>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <div>
+      <a class="logo logo--light" href="/"><span class="logo__star" aria-hidden="true">✳</span> ZENITRAX <span class="logo__thin">BOOTH</span></a>
+      <p class="footer__note">A photobooth for one December. Built to run on your own machine.</p>
+      <p class="footer__icons" aria-hidden="true">
+        <span data-icon="snowflake"></span>
+        <span data-icon="tree"></span>
+        <span data-icon="bell"></span>
+        <span data-icon="gift"></span>
+        <span data-icon="mistletoe"></span>
+        <span data-icon="snowman"></span>
+      </p>
+    </div>
+    <nav class="footer__links" aria-label="Footer">
+      <a href="/booth">Open the booth</a>
+      <a href="#styles">Styles</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="assets/js/icons.js?v=20261127o" defer></script>
+<script src="assets/js/designs.js?v=20261127o" defer></script>
+<script src="assets/js/booth.js?v=20261127o" defer></script>
+<script src="assets/js/site.js?v=20261127o" defer></script>
+</body>
+</html>

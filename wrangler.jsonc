@@ -1,0 +1,12 @@
+{
+  // Local Workers preview: `npx wrangler dev`. Deployment goes through Freebuff
+  // Sites using deploy.json, not this file.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "xmasbooth",
+  "main": "worker.js",
+  "compatibility_date": "2026-11-27",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS"
+  }
+}

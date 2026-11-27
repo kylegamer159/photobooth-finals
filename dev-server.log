@@ -1,0 +1,2 @@
+Zenitrax Booth running at http://127.0.0.1:8787
+AI makeover: disabled (add OPENAI_API_KEY to .env)
